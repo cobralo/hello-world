@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Моя лабораторная работа</title>
+    
+    <!-- Подключаем красивый шрифт -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Sofia">
+    
+    <style>
+        /* Стили фона */
+        body {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); /* Темно-синий градиент */
+            margin: 0;
+            height: 100vh;
+            overflow: hidden;
+            color: white;
+        }
+
+        /* Позиционирование картинки по центру */
+        #hello_image {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            filter: drop-shadow(0px 0px 20px gold); /* Золотое свечение */
+            cursor: pointer; /* Курсор в виде руки при наведении */
+        }
+
+        /* Анимация вращения */
+        .rotate {
+            animation: rotation 20s infinite linear;
+        }
+
+        @keyframes rotation {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(359deg); }
+        }
+
+        /* Стили текста */
+        .container {
+            text-align: center;
+            color: #FFD700; /* Золотой цвет текста */
+            text-shadow: 0 0 10px #FF8C00;
+        }
+
+        .centered {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+        }
+
+        /* Текст, который появляется по клику */
+        #demo {
+            position: absolute;
+            top: 15%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: "Sofia", sans-serif;
+            font-size: 40px;
+            color: #00FFFF; /* Голубой */
+            z-index: 10;
+        }
+
+        /* Эффект увеличения при наведении на текст */
+        h1 { cursor: pointer; transition: 0.3s; }
+        h1:hover { transform: scale(1.1); color: white; }
+    </style>
+
+    <script>
+        var isPlaying = false;
+        // Функция для включения музыки
+        function playAudio(url) {
+            if (!isPlaying) {
+                var audio = new Audio(url);
+                audio.loop = true; // Музыка играет по кругу
+                audio.play();
+                isPlaying = true;
+            }
+        }
+    </script>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Картинка -->
+        <div id="hello_image">
+            <img src="images/world.png" class="rotate" alt="Планета" width="50%" height="auto">
+        </div>
+
+        <!-- Текст -->
+        <div id="hello_world">
+            <div class="centered"> 
+                <!-- При клике на текст включается музыка song.mp3 -->
+                <h1 onclick="playAudio('images/song.mp3')">Hello, GitHub !</h1>
+            </div>
+        </div>
+    </div>
+
+    <!-- Место для вывода текста по клику на картинку -->
+    <p id="demo"></p>
+
+    <script>
+        // При клике на картинку выводится текст
+        document.getElementById("hello_image").addEventListener("click", function() {
+            document.getElementById("demo").innerHTML = "Лабораторная выполнена!";
+        });
+    </script>
+
+</body>
+</html>
